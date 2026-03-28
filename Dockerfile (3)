@@ -1,0 +1,16 @@
+FROM python:3.10-slim
+
+WORKDIR /app
+COPY . /app
+
+RUN pip install --no-cache-dir -r requirements.txt
+
+EXPOSE 80
+
+RUN mkdir ~/.streamlit
+COPY config.toml ~/.streamlit/config.toml
+COPY credentials.toml ~/.streamlit/credentials.toml
+
+ENTRYPOINT ["streamlit", "run"]
+CMD ["main.py"]
+
